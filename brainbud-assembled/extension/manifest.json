@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "BrainBud",
+  "version": "0.1.0",
+  "description": "Capture ideas from YouTube videos and close the loop when you make them.",
+  "permissions": ["identity", "storage", "scripting"],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "https://*.youtube.com/*",
+    "https://studio.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/index.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Capture an idea"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["src/content/ideas-tab.js", "src/content/idea-button.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

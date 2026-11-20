@@ -1,0 +1,51 @@
+/* ============================================================
+   BrainBud — public landing page
+   The web app's front door. Standalone, no app chrome, no auth.
+   Reuses the shared theme tokens from styles.css; mirrors the
+   share page's brand bar / centered card rhythm.
+   ============================================================ */
+
+.landing { min-height: 100%; display: flex; flex-direction: column; background: var(--bg); }
+
+.landing__brand { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; }
+.landing__brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text); font-weight: 700; letter-spacing: -0.03em; font-size: 1.1rem;
+}
+
+.landing__hero {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 20px;
+  max-width: 560px; width: 100%; margin: 0 auto; padding: 64px 24px 32px;
+}
+.landing__hero > .loopmark { margin-bottom: 4px; }
+
+.landing__title {
+  margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.025em;
+}
+.landing__sub {
+  margin: 0; font-size: 1.05rem; line-height: 1.6; color: var(--text-soft); max-width: 460px;
+}
+
+.landing__cta { margin-top: 4px; font-size: 1rem; padding: 0.7rem 1.6rem; }
+
+.landing__steps {
+  margin: 8px 0 0; padding: 20px 24px 20px 44px; text-align: left;
+  list-style: decimal; max-width: 460px; width: 100%;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  color: var(--text-soft); line-height: 1.7;
+}
+.landing__steps li { margin: 0 0 8px; }
+.landing__steps li:last-child { margin-bottom: 0; }
+.landing__steps b { color: var(--text); font-weight: 500; }
+
+.landing__foot {
+  margin-top: 24px; padding: 24px 20px 32px; text-align: center;
+  color: var(--text-faint); font-size: 0.85rem; border-top: 1px solid var(--line);
+}
+
+@media (max-width: 520px) {
+  .landing__title { font-size: 1.7rem; }
+  .landing__hero { padding-top: 40px; }
+}

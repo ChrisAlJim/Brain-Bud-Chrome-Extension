@@ -1,0 +1,262 @@
+/* ============================================================
+   BrainBud — YouTube-flavored theme
+   Light surfaces, Roboto, YouTube red for the brand mark,
+   YouTube blue for the primary action. Green "made" / amber
+   "open" reserved for the ideas dashboard.
+   ============================================================ */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --hover: #f2f2f2;
+  --text: #0f0f0f;
+  --text-soft: #606060;
+  --text-faint: #909090;
+  --line: #e5e5e5;
+  --line-strong: #ccc;
+
+  --yt-red: #ff0000;
+  --yt-blue: #065fd4;
+  --yt-blue-press: #0356c7;
+  --loop: #2ba640;  /* "made" / closed — reserved */
+  --open: #cc8400;  /* "open" — reserved */
+  --danger: #cc0000;
+
+  --sans: "Roboto", system-ui, Arial, sans-serif;
+  --mono: "Roboto Mono", ui-monospace, monospace;
+
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--hover);
+  color: var(--text-soft);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+/* ---------- screen scaffolding ---------- */
+.screen { min-height: 100%; }
+.screen--center {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 18px;            /* YouTube pill */
+  border: 1px solid transparent;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.btn:focus-visible { outline: 3px solid rgba(6, 95, 212, 0.4); outline-offset: 2px; }
+
+/* Primary action — YouTube blue filled pill (sign in, retry) */
+.btn--primary {
+  background: var(--yt-blue);
+  color: #fff;
+  font-weight: 500;
+}
+.btn--primary:hover { background: var(--yt-blue-press); }
+
+/* Hero sign-in button */
+.btn--signin {
+  background: var(--yt-blue);
+  color: #fff;
+  width: 100%;
+  justify-content: center;
+  padding-block: 0.7rem;
+  font-size: 1rem;
+}
+.btn--signin:hover { background: var(--yt-blue-press); }
+
+/* Quiet bordered pill — used for log out */
+.btn--ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--yt-blue);
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+}
+.btn--ghost:hover { background: rgba(6, 95, 212, 0.1); border-color: transparent; }
+
+/* ---------- loop mark (BrainBud's own, YouTube red) ---------- */
+.loopmark__track { stroke: var(--line); }
+.loopmark__loop { stroke: var(--yt-red); }
+.loopmark__play { fill: var(--yt-red); }
+
+.loopmark--animate .loopmark__loop {
+  animation: loop-close 1s cubic-bezier(0.5, 0, 0.1, 1) forwards;
+}
+.loopmark--animate .loopmark__play {
+  transform-origin: center;
+  animation: play-in 1s cubic-bezier(0.5, 0, 0.1, 1) forwards;
+}
+@keyframes loop-close {
+  from { stroke-dashoffset: 44; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes play-in {
+  0% { opacity: 0; transform: scale(0.7); }
+  55% { opacity: 0; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- loading (CHECKING) ---------- */
+.loading { display: grid; justify-items: center; gap: 1rem; }
+.loading__label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+/* ---------- login (LOGGED_OUT) ---------- */
+.login {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem 1.75rem;
+  text-align: center;
+}
+.login > .loopmark { margin-bottom: 1rem; }
+
+.login__eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-soft);
+}
+.login__title {
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.login__sub {
+  margin: 0 0 1.75rem;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.login__foot {
+  margin: 0.9rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
+/* ---------- error (ERROR) ---------- */
+.errpane { width: 100%; max-width: 420px; text-align: center; }
+.errpane__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--danger);
+}
+.errpane__title {
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+}
+.errpane__sub { margin: 0 0 1rem; color: var(--text-soft); line-height: 1.5; }
+.errpane__detail {
+  margin: 0 0 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
+/* ---------- app shell (LOGGED_IN) ---------- */
+.shell { min-height: 100%; display: flex; flex-direction: column; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 1.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.topbar__brand { display: flex; align-items: center; gap: 0.5rem; }
+.topbar__wordmark {
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.04em;   /* tight, like the YouTube wordmark */
+}
+.topbar__user { display: flex; align-items: center; gap: 0.75rem; }
+.topbar__name { font-size: 0.9rem; color: var(--text); }
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.avatar--initials {
+  display: grid;
+  place-items: center;
+  background: var(--text-soft);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.shell__body { flex: 1; display: grid; place-items: center; padding: 2rem; }
+.placeholder { max-width: 460px; text-align: center; }
+.placeholder__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--loop);
+}
+.placeholder__title {
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+.placeholder__sub { margin: 0; color: var(--text-soft); line-height: 1.5; }
+
+@media (max-width: 520px) {
+  .topbar__name { display: none; }
+}
+
+/* ---------- accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; }
+  .loopmark__loop { stroke-dashoffset: 0; }
+  .loopmark__play { opacity: 1; transform: none; }
+}
+
+.logo { display: block; flex: none; color: #ff0000; }
